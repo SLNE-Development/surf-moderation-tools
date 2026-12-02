@@ -2,7 +2,7 @@ package dev.slne.surf.moderation.tools.listener
 
 import com.github.benmanes.caffeine.cache.Caffeine
 import com.sksamuel.aedile.core.expireAfterWrite
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.api.paper.event.cancel
 import dev.slne.surf.moderation.tools.service.FreezeService
 import org.bukkit.entity.Player
@@ -30,7 +30,7 @@ object PlayerActionListener : Listener {
         val player = event.player
         if (FreezeService.isFrozen(player.uniqueId)) {
             event.cancel()
-            sendResultMessage(player, "Du bist eingefroren und kannst dich nicht bewegen.")
+            sendResultMessage(player, "moderation-tools.freeze.blocked-move")
         }
     }
 
@@ -40,7 +40,7 @@ object PlayerActionListener : Listener {
 
         if (FreezeService.isFrozen(player.uniqueId)) {
             event.cancel()
-            sendResultMessage(player, "Du bist eingefroren und kannst nichts abbauen.")
+            sendResultMessage(player, "moderation-tools.freeze.blocked-break")
         }
     }
 
@@ -50,7 +50,7 @@ object PlayerActionListener : Listener {
 
         if (FreezeService.isFrozen(player.uniqueId)) {
             event.cancel()
-            sendResultMessage(player, "Du bist eingefroren und kannst nichts platzieren.")
+            sendResultMessage(player, "moderation-tools.freeze.blocked-place")
         }
     }
 
@@ -64,7 +64,7 @@ object PlayerActionListener : Listener {
 
         if (FreezeService.isFrozen(damager.uniqueId)) {
             event.cancel()
-            sendResultMessage(damager, "Du bist eingefroren und kannst niemanden angreifen.")
+            sendResultMessage(damager, "moderation-tools.freeze.blocked-attack")
         }
     }
 
@@ -74,7 +74,7 @@ object PlayerActionListener : Listener {
 
         if (FreezeService.isFrozen(player.uniqueId)) {
             event.cancel()
-            sendResultMessage(player, "Du bist eingefroren und kannst nichts benutzen.")
+            sendResultMessage(player, "moderation-tools.freeze.blocked-use")
         }
     }
 
@@ -84,7 +84,7 @@ object PlayerActionListener : Listener {
 
         if (FreezeService.isFrozen(player.uniqueId)) {
             event.cancel()
-            sendResultMessage(player, "Du bist eingefroren und kannst nichts benutzen.")
+            sendResultMessage(player, "moderation-tools.freeze.blocked-use")
         }
     }
 
@@ -99,13 +99,10 @@ object PlayerActionListener : Listener {
         }
     }
 
-    private fun sendResultMessage(player: Player, message: String) {
+    private fun sendResultMessage(player: Player, key: String) {
         if (messageCooldown.getIfPresent(player.uniqueId) != null) return
         messageCooldown.put(player.uniqueId, Unit)
 
-        player.sendText {
-            appendErrorPrefix()
-            error(message)
-        }
+        SurfCoreApi.sendTranslated(player, key)
     }
 }

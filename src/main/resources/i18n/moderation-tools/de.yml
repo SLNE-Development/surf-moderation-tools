@@ -1,0 +1,58 @@
+# Texte von surf-moderation-tools (Namespace moderation-tools)
+
+# /faq
+moderation-tools.faq.not-found: '<error-prefix/><error>Das FAQ </error><var>{faq}</var><error> existiert nicht.</error>'
+moderation-tools.faq.cooldown: '<error-prefix/><error>Du musst noch </error><var>{remaining}</var><error> warten, bevor du den Faq-Eintrag wieder verwenden kannst.</error>'
+moderation-tools.faq.sent: '<success-prefix/><var>{faq}</var><success> wurde erfolgreich gesendet!</success>'
+moderation-tools.faq.link-hover: '<spacer>Klicke, um den Link zu öffnen.</spacer>'
+
+# /surfmodtools reload
+moderation-tools.reload.success: '<success-prefix/><success>Das Plugin wurde erfolgreich neu geladen </success><spacer>({duration}ms)</spacer>'
+moderation-tools.reload.faqs-failed: '<error-prefix/><error>Die FAQs konnten nicht vom FAQ-Service geladen werden, es werden weiterhin </error><var>{count}</var><error> zwischengespeicherte FAQs verwendet.</error>'
+moderation-tools.reload.faqs-loaded: '<success-prefix/><var>{count}</var><success> FAQs wurden geladen.</success>'
+
+# /surfmodtools setMessageCooldown
+moderation-tools.cooldown.set: '<success-prefix/><success>Der Nachrichten Cooldown wurde auf</success> <var>{cooldown}</var> <success>gesetzt.</success>'
+
+# Dauer-Argument
+moderation-tools.argument.duration-invalid-unit: 'Ungültige Zeiteinheit'
+moderation-tools.argument.duration-too-low: 'Die angegebene Dauer ({provided}) ist zu niedrig. Minimum: {minimum}'
+
+# /freeze
+moderation-tools.freeze.already-frozen: '<info-prefix/><var>{player}</var> <error>ist bereits eingefroren.</error>'
+moderation-tools.freeze.success: '<success-prefix/><var>{player}</var> <success>wurde erfolgreich eingefroren.</success>'
+moderation-tools.freeze.blocked-move: '<error-prefix/><error>Du bist eingefroren und kannst dich nicht bewegen.</error>'
+moderation-tools.freeze.blocked-break: '<error-prefix/><error>Du bist eingefroren und kannst nichts abbauen.</error>'
+moderation-tools.freeze.blocked-place: '<error-prefix/><error>Du bist eingefroren und kannst nichts platzieren.</error>'
+moderation-tools.freeze.blocked-attack: '<error-prefix/><error>Du bist eingefroren und kannst niemanden angreifen.</error>'
+moderation-tools.freeze.blocked-use: '<error-prefix/><error>Du bist eingefroren und kannst nichts benutzen.</error>'
+
+# /unfreeze
+moderation-tools.unfreeze.not-frozen: '<error-prefix/><var>{player}</var><error> ist nicht eingefroren.</error>'
+moderation-tools.unfreeze.success: '<success-prefix/><var>{player}</var><success> wurde erfolgreich aufgetaut.</success>'
+
+# /freezelist
+moderation-tools.freeze-list.empty: '<error-prefix/><error>Es sind aktuell keine Spieler eingefroren.</error>'
+moderation-tools.freeze-list.title: '<primary><bold><smallcaps>Eingefrorene Spieler</smallcaps></bold></primary><spacer> ({count})</spacer>'
+moderation-tools.freeze-list.entry-hover: "<info>Eingefroren von: </info><var>{frozen-by}</var>\n<info>Eingefroren am: </info><var>{frozen-at}</var>\n<info>Läuft ab am: </info><var>{expires-at}</var>\n<info>Verbleibend: </info>{remaining}"
+moderation-tools.freeze-list.unfreeze-button: '<spacer>[</spacer><error>Entfrieren</error><spacer>]</spacer>'
+moderation-tools.freeze-list.unfreeze-hover: '<info>Klicke, um </info><var>{player}</var><info> aufzutauen.</info>'
+
+# /openplayerinpanel
+moderation-tools.panel.player-not-found: '<error-prefix/><error>Der Spieler </error><var>{player}</var><error> wurde nicht gefunden.</error>'
+moderation-tools.panel.link: "<success-prefix/><primary><bold><smallcaps>Panel-Link</smallcaps></bold></primary><spacer> • </spacer>{player}\n<success-prefix/><spacer>—</spacer> {open} {copy}"
+moderation-tools.panel.player-hover: "<info>Klicke, um die UUID zu kopieren.</info>\n<spacer>{uuid}</spacer>"
+moderation-tools.panel.open-button: '<spacer>[</spacer><success><bold>Panel öffnen</bold></success><spacer>]</spacer>'
+moderation-tools.panel.open-hover: "<info>Klicke, um den Spieler </info><var>{player}</var><info> im Panel zu öffnen.</info>\n<spacer>{url}</spacer>"
+moderation-tools.panel.copy-button: '<spacer>[</spacer><info><bold>Link kopieren</bold></info><spacer>]</spacer>'
+moderation-tools.panel.copy-hover: "<info>Klicke, um den Panel-Link zu kopieren.</info>\n<spacer>{url}</spacer>"
+
+# /pingPlayer
+moderation-tools.ping.message: '{prefix}<var><bold>@{player}</bold></var> Bist du da?'
+moderation-tools.ping.success: '<success-prefix/><var>{player}</var><success> wurde erfolgreich gepingt.</success>'
+
+# /rotate
+moderation-tools.rotate.success: '<success-prefix/><var>{player}</var><success> wurde erfolgreich rotiert.</success>'
+
+# /stopInteraction
+moderation-tools.stop-interaction.success: '<success-prefix/><var>{player}</var><success>''s Interaktion wurde unterbrochen.</success>'

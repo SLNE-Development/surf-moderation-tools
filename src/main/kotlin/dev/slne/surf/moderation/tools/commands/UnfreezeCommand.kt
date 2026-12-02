@@ -4,7 +4,7 @@ import dev.jorel.commandapi.kotlindsl.anyExecutor
 import dev.jorel.commandapi.kotlindsl.commandAPICommand
 import dev.jorel.commandapi.kotlindsl.entitySelectorArgumentOnePlayer
 import dev.jorel.commandapi.kotlindsl.getValue
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.service.FreezeService
 import dev.slne.surf.moderation.tools.util.PermissionRegistry
 import org.bukkit.entity.Player
@@ -17,20 +17,12 @@ fun unfreezeCommand() = commandAPICommand("unfreeze") {
         val targetPlayer: Player by args
 
         if (!FreezeService.isFrozen(targetPlayer.uniqueId)) {
-            sender.sendText {
-                appendErrorPrefix()
-                variableValue(targetPlayer.name)
-                error(" ist nicht eingefroren.")
-            }
+            SurfCoreApi.sendTranslated(sender, "moderation-tools.unfreeze.not-frozen", "player" to targetPlayer.name)
             return@anyExecutor
         }
 
         FreezeService.unfreeze(targetPlayer.uniqueId)
 
-        sender.sendText {
-            appendSuccessPrefix()
-            variableValue(targetPlayer.name)
-            success(" wurde erfolgreich aufgetaut.")
-        }
+        SurfCoreApi.sendTranslated(sender, "moderation-tools.unfreeze.success", "player" to targetPlayer.name)
     }
 }

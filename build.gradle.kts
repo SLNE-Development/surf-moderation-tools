@@ -12,6 +12,14 @@ version = findProperty("version") as String
 dependencies {
     // Bitmap API (dev.slne.surf.core.api.bitmap) comes with surf-core-api-common.
     compileOnly(libs.surf.core.api.paper)
+
+    testImplementation(libs.surf.core.i18n)
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 surfPaperPluginApi {

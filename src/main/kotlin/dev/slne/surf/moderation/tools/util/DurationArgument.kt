@@ -1,9 +1,8 @@
 package dev.slne.surf.moderation.tools.util
 
-import com.mojang.brigadier.LiteralMessage
+import com.mojang.brigadier.Message
 import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.exceptions.CommandSyntaxException
-import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType
 import dev.jorel.commandapi.CommandAPICommand
 import dev.jorel.commandapi.arguments.Argument
@@ -11,6 +10,8 @@ import dev.jorel.commandapi.arguments.ArgumentSuggestions
 import dev.jorel.commandapi.arguments.CustomArgument
 import dev.jorel.commandapi.arguments.StringArgument
 import dev.slne.surf.api.core.util.object2IntMapOf
+import dev.slne.surf.core.api.SurfCoreApi
+import io.papermc.paper.command.brigadier.MessageComponentSerializer
 import org.bukkit.command.CommandSender
 import kotlin.math.round
 import kotlin.time.Duration
@@ -25,12 +26,21 @@ class DurationArgument(nodeName: String, minimum: Duration = 1.milliseconds) :
             val multiplier = UNITS.getOrDefault(unit, 0)
 
             if (multiplier == 0) {
-                throw ERROR_INVALID_UNIT.createWithContext(reader)
+                throw SimpleCommandExceptionType(
+                    translatedMessage(info.sender, "moderation-tools.argument.duration-invalid-unit")
+                ).createWithContext(reader)
             }
 
             val rounded = round(rawDuration * multiplier).toLong()
             if (rounded < minimum.inWholeMilliseconds) {
-                throw ERROR_DURATION_TOO_LOW.create(rounded, minimum)
+                throw SimpleCommandExceptionType(
+                    translatedMessage(
+                        info.sender,
+                        "moderation-tools.argument.duration-too-low",
+                        "provided" to rounded.milliseconds.toString(),
+                        "minimum" to minimum.toString()
+                    )
+                ).create()
             }
 
             rounded
@@ -54,13 +64,13 @@ class DurationArgument(nodeName: String, minimum: Duration = 1.milliseconds) :
     }
 
     companion object {
-        private val ERROR_INVALID_UNIT = SimpleCommandExceptionType(LiteralMessage("Ungültige Zeiteinheit"))
-        private val ERROR_DURATION_TOO_LOW = Dynamic2CommandExceptionType { provided, minimum ->
-            require(provided is Long)
-            require(minimum is Duration)
-
-            LiteralMessage("Die angegebene Dauer (${provided.milliseconds}) ist zu niedrig. Minimum: $minimum")
-        }
+        /** [key] in the language of [sender] as a Brigadier message. */
+        private fun translatedMessage(
+            sender: CommandSender,
+            key: String,
+            vararg placeholders: Pair<String, Any?>
+        ): Message = MessageComponentSerializer.message()
+            .serialize(SurfCoreApi.translate(sender, key, *placeholders))
 
         private val UNITS = object2IntMapOf(
             "" to 1,
