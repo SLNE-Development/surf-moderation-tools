@@ -1,0 +1,5 @@
+[versions]
+surf-core = "3.0.0"
+
+[libraries]
+surf-core-api-paper = { module = "dev.slne.surf.core:surf-core-api-paper", version.ref = "surf-core" }
