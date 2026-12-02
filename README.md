@@ -76,7 +76,7 @@ and identical fields on both sides. Change both copies together.
 1. Download the latest release from GitHub Releases.  
 2. Ensure the following plugins are installed on the server:
    - Surf API (`surf-paper-api`)
-   - Surf Bitmap Provider (`surf-bitmap-provider-paper`)
+   - Surf Core 3.0 (`surf-core-paper`, feature `bitmap`)
    - Surf Redis (`surf-redis-paper`) – **required**, the plugin will not start without it
 3. Make sure **Java 25** is installed.  
 4. Place the plugin in your server's `plugins` folder and restart the server.

@@ -1,5 +1,0 @@
-[versions]
-surf-bitmap = "+"
-
-[libraries]
-surf-bitmap = { module = "dev.slne.surf.bitmap:surf-bitmap-provider-common", version.ref = "surf-bitmap" }
