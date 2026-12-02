@@ -10,7 +10,8 @@ version = findProperty("version") as String
 
 
 dependencies {
-    compileOnly(libs.surf.bitmap)
+    // Bitmap API (dev.slne.surf.core.api.bitmap) comes with surf-core-api-common.
+    compileOnly(libs.surf.core.api.paper)
 }
 
 surfPaperPluginApi {
@@ -23,7 +24,7 @@ surfPaperPluginApi {
     authors.addAll("MikeyLLP", "Timonso", "red")
 
     serverDependencies {
-        registerRequired("surf-bitmap-provider-paper")
+        registerRequired("surf-core-paper")
     }
 
     runServer {

@@ -1,5 +1,5 @@
 [versions]
-surf-bitmap = "+"
+surf-core = "3.0.0"
 
 [libraries]
-surf-bitmap = { module = "dev.slne.surf.bitmap:surf-bitmap-provider-common", version.ref = "surf-bitmap" }
+surf-core-api-paper = { module = "dev.slne.surf.core:surf-core-api-paper", version.ref = "surf-core" }
