@@ -4,8 +4,8 @@ import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import dev.jorel.commandapi.kotlindsl.commandAPICommand
 import dev.jorel.commandapi.kotlindsl.entitySelectorArgumentOnePlayer
 import dev.jorel.commandapi.kotlindsl.getValue
-import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.api.paper.command.executors.anyExecutorSuspend
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.plugin
 import dev.slne.surf.moderation.tools.service.FreezeService
 import dev.slne.surf.moderation.tools.util.PermissionRegistry
@@ -27,12 +27,7 @@ fun freezeCommand() = commandAPICommand("freeze") {
         val targetUuid = targetPlayer.uniqueId
 
         if (FreezeService.isFrozen(targetUuid)) {
-            sender.sendText {
-                appendInfoPrefix()
-                variableValue(targetPlayer.name)
-                appendSpace()
-                error("ist bereits eingefroren.")
-            }
+            SurfCoreApi.sendTranslated(sender, "moderation-tools.freeze.already-frozen", "player" to targetPlayer.name)
             return@anyExecutorSuspend
         }
 
@@ -69,11 +64,6 @@ fun freezeCommand() = commandAPICommand("freeze") {
             }
         }
 
-        sender.sendText {
-            appendSuccessPrefix()
-            variableValue(targetPlayer.name)
-            appendSpace()
-            success("wurde erfolgreich eingefroren.")
-        }
+        SurfCoreApi.sendTranslated(sender, "moderation-tools.freeze.success", "player" to targetPlayer.name)
     }
 }

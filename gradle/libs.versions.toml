@@ -1,5 +1,8 @@
 [versions]
-surf-core = "3.0.0"
+surf-core = "3.0.2"
+junit = "5.11.3"
 
 [libraries]
 surf-core-api-paper = { module = "dev.slne.surf.core:surf-core-api-paper", version.ref = "surf-core" }
+surf-core-i18n = { module = "dev.slne.surf.core:surf-core-i18n", version.ref = "surf-core" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }

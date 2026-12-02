@@ -7,6 +7,7 @@ import dev.slne.surf.api.core.messages.adventure.playSound
 import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.api.core.util.logger
 import dev.slne.surf.api.paper.extensions.server
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.config.SurfModerationToolConfig
 import dev.slne.surf.moderation.tools.faq.Faq
 import dev.slne.surf.moderation.tools.faq.redis.MinecraftFaqData
@@ -149,7 +150,7 @@ object FaqService {
         if (infoOnly) {
             executor.sendText {
                 appendArtyPrefix()
-                append(faq)
+                append(faq.component(SurfCoreApi.language(executor)))
             }
             return
         }
@@ -159,12 +160,11 @@ object FaqService {
         val remainingMillis = faqCooldown - (now - lastUsed)
 
         if (remainingMillis > 0) {
-            executor.sendText {
-                appendErrorPrefix()
-                error("Du musst noch ")
-                variableValue(remainingMillis.milliseconds.toString())
-                error(" warten, bevor du den Faq-Eintrag wieder verwenden kannst.")
-            }
+            SurfCoreApi.sendTranslated(
+                executor,
+                "moderation-tools.faq.cooldown",
+                "remaining" to remainingMillis.milliseconds.toString()
+            )
             return
         }
 
@@ -172,16 +172,15 @@ object FaqService {
         recordUsage(faq, executor)
 
         if (targets.isNullOrEmpty()) {
-            server.sendText {
-                appendArtyPrefix()
-                append(faq)
+            // every player (and the console) gets the link hover in their own language
+            server.forEachAudience { audience ->
+                audience.sendText {
+                    appendArtyPrefix()
+                    append(faq.component(SurfCoreApi.language(audience)))
+                }
             }
         } else {
-            executor.sendText {
-                appendSuccessPrefix()
-                variableValue(faq.key)
-                success(" wurde erfolgreich gesendet!")
-            }
+            SurfCoreApi.sendTranslated(executor, "moderation-tools.faq.sent", "faq" to faq.key)
             supervisorScope {
                 for (target in targets) {
                     launch(plugin.entityDispatcher(target)) {
@@ -189,7 +188,7 @@ object FaqService {
                             appendArtyPrefix()
                             variableValue("@${target.name}", TextDecoration.BOLD)
                             appendSpace()
-                            append(faq)
+                            append(faq.component(SurfCoreApi.language(target)))
                         }
 
                         target.playSound(useSelfEmitter = true) {

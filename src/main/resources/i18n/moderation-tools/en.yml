@@ -1,0 +1,58 @@
+# Texts of surf-moderation-tools (namespace moderation-tools)
+
+# /faq
+moderation-tools.faq.not-found: '<error-prefix/><error>The FAQ </error><var>{faq}</var><error> does not exist.</error>'
+moderation-tools.faq.cooldown: '<error-prefix/><error>You have to wait </error><var>{remaining}</var><error> before you can use this FAQ entry again.</error>'
+moderation-tools.faq.sent: '<success-prefix/><var>{faq}</var><success> was sent successfully!</success>'
+moderation-tools.faq.link-hover: '<spacer>Click to open the link.</spacer>'
+
+# /surfmodtools reload
+moderation-tools.reload.success: '<success-prefix/><success>The plugin was reloaded successfully </success><spacer>({duration}ms)</spacer>'
+moderation-tools.reload.faqs-failed: '<error-prefix/><error>The FAQs could not be loaded from the FAQ service; still using </error><var>{count}</var><error> cached FAQs.</error>'
+moderation-tools.reload.faqs-loaded: '<success-prefix/><var>{count}</var><success> {count, plural, one {FAQ was} other {FAQs were}} loaded.</success>'
+
+# /surfmodtools setMessageCooldown
+moderation-tools.cooldown.set: '<success-prefix/><success>The message cooldown was set to</success> <var>{cooldown}</var><success>.</success>'
+
+# Duration argument
+moderation-tools.argument.duration-invalid-unit: 'Invalid time unit'
+moderation-tools.argument.duration-too-low: 'The given duration ({provided}) is too low. Minimum: {minimum}'
+
+# /freeze
+moderation-tools.freeze.already-frozen: '<info-prefix/><var>{player}</var> <error>is already frozen.</error>'
+moderation-tools.freeze.success: '<success-prefix/><var>{player}</var> <success>was frozen successfully.</success>'
+moderation-tools.freeze.blocked-move: '<error-prefix/><error>You are frozen and cannot move.</error>'
+moderation-tools.freeze.blocked-break: '<error-prefix/><error>You are frozen and cannot break anything.</error>'
+moderation-tools.freeze.blocked-place: '<error-prefix/><error>You are frozen and cannot place anything.</error>'
+moderation-tools.freeze.blocked-attack: '<error-prefix/><error>You are frozen and cannot attack anyone.</error>'
+moderation-tools.freeze.blocked-use: '<error-prefix/><error>You are frozen and cannot use anything.</error>'
+
+# /unfreeze
+moderation-tools.unfreeze.not-frozen: '<error-prefix/><var>{player}</var><error> is not frozen.</error>'
+moderation-tools.unfreeze.success: '<success-prefix/><var>{player}</var><success> was unfrozen successfully.</success>'
+
+# /freezelist
+moderation-tools.freeze-list.empty: '<error-prefix/><error>No players are frozen right now.</error>'
+moderation-tools.freeze-list.title: '<primary><bold><smallcaps>Frozen players</smallcaps></bold></primary><spacer> ({count})</spacer>'
+moderation-tools.freeze-list.entry-hover: "<info>Frozen by: </info><var>{frozen-by}</var>\n<info>Frozen at: </info><var>{frozen-at}</var>\n<info>Expires at: </info><var>{expires-at}</var>\n<info>Remaining: </info>{remaining}"
+moderation-tools.freeze-list.unfreeze-button: '<spacer>[</spacer><error>Unfreeze</error><spacer>]</spacer>'
+moderation-tools.freeze-list.unfreeze-hover: '<info>Click to unfreeze </info><var>{player}</var><info>.</info>'
+
+# /openplayerinpanel
+moderation-tools.panel.player-not-found: '<error-prefix/><error>The player </error><var>{player}</var><error> was not found.</error>'
+moderation-tools.panel.link: "<success-prefix/><primary><bold><smallcaps>Panel link</smallcaps></bold></primary><spacer> • </spacer>{player}\n<success-prefix/><spacer>—</spacer> {open} {copy}"
+moderation-tools.panel.player-hover: "<info>Click to copy the UUID.</info>\n<spacer>{uuid}</spacer>"
+moderation-tools.panel.open-button: '<spacer>[</spacer><success><bold>Open panel</bold></success><spacer>]</spacer>'
+moderation-tools.panel.open-hover: "<info>Click to open the player </info><var>{player}</var><info> in the panel.</info>\n<spacer>{url}</spacer>"
+moderation-tools.panel.copy-button: '<spacer>[</spacer><info><bold>Copy link</bold></info><spacer>]</spacer>'
+moderation-tools.panel.copy-hover: "<info>Click to copy the panel link.</info>\n<spacer>{url}</spacer>"
+
+# /pingPlayer
+moderation-tools.ping.message: '{prefix}<var><bold>@{player}</bold></var> Are you there?'
+moderation-tools.ping.success: '<success-prefix/><var>{player}</var><success> was pinged successfully.</success>'
+
+# /rotate
+moderation-tools.rotate.success: '<success-prefix/><var>{player}</var><success> was rotated successfully.</success>'
+
+# /stopInteraction
+moderation-tools.stop-interaction.success: '<success-prefix/><success>The interaction of </success><var>{player}</var><success> was interrupted.</success>'

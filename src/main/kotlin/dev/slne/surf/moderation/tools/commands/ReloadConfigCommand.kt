@@ -2,8 +2,8 @@ package dev.slne.surf.moderation.tools.commands
 
 import dev.jorel.commandapi.CommandAPICommand
 import dev.jorel.commandapi.kotlindsl.subcommand
-import dev.slne.surf.api.core.messages.adventure.sendText
 import dev.slne.surf.api.paper.command.executors.anyExecutorSuspend
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.config.SurfModerationToolConfig
 import dev.slne.surf.moderation.tools.service.FaqService
 import dev.slne.surf.moderation.tools.util.PermissionRegistry
@@ -17,25 +17,20 @@ fun CommandAPICommand.surfModToolsReloadCommand() = subcommand("reload") {
             FaqService.reload(refresh = true)
         }
 
-        sender.sendText {
-            appendSuccessPrefix()
-            success("Das Plugin wurde erfolgreich neu geladen ")
-            spacer("(${duration.inWholeMilliseconds}ms)")
-        }
+        SurfCoreApi.sendTranslated(
+            sender,
+            "moderation-tools.reload.success",
+            "duration" to duration.inWholeMilliseconds
+        )
 
         if (faqCount == null) {
-            sender.sendText {
-                appendErrorPrefix()
-                error("Die FAQs konnten nicht vom FAQ-Service geladen werden, es werden weiterhin ")
-                variableValue(FaqService.all().size)
-                error(" zwischengespeicherte FAQs verwendet.")
-            }
+            SurfCoreApi.sendTranslated(
+                sender,
+                "moderation-tools.reload.faqs-failed",
+                "count" to FaqService.all().size
+            )
         } else {
-            sender.sendText {
-                appendSuccessPrefix()
-                variableValue(faqCount)
-                success(" FAQs wurden geladen.")
-            }
+            SurfCoreApi.sendTranslated(sender, "moderation-tools.reload.faqs-loaded", "count" to faqCount)
         }
     }
 }

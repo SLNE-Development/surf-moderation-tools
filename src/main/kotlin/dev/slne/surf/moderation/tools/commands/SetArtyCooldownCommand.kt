@@ -4,7 +4,7 @@ import dev.jorel.commandapi.CommandAPICommand
 import dev.jorel.commandapi.kotlindsl.anyExecutor
 import dev.jorel.commandapi.kotlindsl.getValue
 import dev.jorel.commandapi.kotlindsl.subcommand
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.config.SurfModerationToolConfig
 import dev.slne.surf.moderation.tools.util.PermissionRegistry
 import dev.slne.surf.moderation.tools.util.durationArgument
@@ -21,13 +21,10 @@ fun CommandAPICommand.setMessageCooldownCommand() = subcommand("setMessageCooldo
             faqCooldown = cooldown
         }
 
-        sender.sendText {
-            appendSuccessPrefix()
-            success("Der Nachrichten Cooldown wurde auf")
-            appendSpace()
-            variableValue(cooldown.milliseconds.toString())
-            appendSpace()
-            success("gesetzt.")
-        }
+        SurfCoreApi.sendTranslated(
+            sender,
+            "moderation-tools.cooldown.set",
+            "cooldown" to cooldown.milliseconds.toString()
+        )
     }
 }

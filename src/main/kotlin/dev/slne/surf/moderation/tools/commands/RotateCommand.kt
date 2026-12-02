@@ -4,7 +4,7 @@ import com.github.shynixn.mccoroutine.folia.entityDispatcher
 import dev.jorel.commandapi.kotlindsl.commandAPICommand
 import dev.jorel.commandapi.kotlindsl.entitySelectorArgumentOnePlayer
 import dev.jorel.commandapi.kotlindsl.getValue
-import dev.slne.surf.api.core.messages.adventure.sendText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.api.core.util.random
 import dev.slne.surf.api.paper.command.executors.anyExecutorSuspend
 import dev.slne.surf.moderation.tools.plugin
@@ -25,11 +25,7 @@ fun rotateCommand() = commandAPICommand("rotate") {
         withContext(plugin.entityDispatcher(targetPlayer)) {
             targetPlayer.setRotation(randomYaw, randomPitch)
 
-            sender.sendText {
-                appendSuccessPrefix()
-                variableValue(targetPlayer.name)
-                success(" wurde erfolgreich rotiert.")
-            }
+            SurfCoreApi.sendTranslated(sender, "moderation-tools.rotate.success", "player" to targetPlayer.name)
         }
     }
 }

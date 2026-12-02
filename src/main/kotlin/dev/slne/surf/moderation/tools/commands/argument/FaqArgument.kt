@@ -5,7 +5,7 @@ import dev.jorel.commandapi.arguments.Argument
 import dev.jorel.commandapi.arguments.ArgumentSuggestions
 import dev.jorel.commandapi.arguments.CustomArgument
 import dev.jorel.commandapi.arguments.StringArgument
-import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.core.api.SurfCoreApi
 import dev.slne.surf.moderation.tools.faq.Faq
 import dev.slne.surf.moderation.tools.service.FaqService
 
@@ -16,14 +16,7 @@ class FaqArgument(nodeName: String) : CustomArgument<Faq, String>(
 
         FaqService.byKey(normalizedInput)
             ?: throw CustomArgumentException.fromAdventureComponent(
-                buildText {
-                    appendErrorPrefix()
-                    error("Das FAQ")
-                    appendSpace()
-                    variableValue(normalizedInput)
-                    appendSpace()
-                    error("existiert nicht.")
-                }
+                SurfCoreApi.translate(info.sender, "moderation-tools.faq.not-found", "faq" to normalizedInput)
             )
     }) {
     init {
